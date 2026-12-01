@@ -124,6 +124,7 @@ applied to synthetic features.
 | All pipeline agent roles (propose, spec, implement, tests, adjudicate, strengthen, audit) | Claude Code CLI in headless mode, default Claude model of the account (override with `--model`) |
 | Development of this repository | Claude Code |
 | Validation | Harbor 0.25.0, Docker 29 |
+| Demo video narration | Kokoro-82M (open-source TTS, Apache-2.0), `am_michael` voice; captions and on-screen data come from `evidence/` |
 
 ## 7. Known limitations and next steps
 

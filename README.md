@@ -29,6 +29,8 @@ Every task also passes all ~2,411–2,431 existing click tests as PASS_TO_PASS. 
 distance is 0.91 (0–1 scale). The anti-cheat red team scores 30/30 cheats at 0.0. Total LLM spend was
 $13.21 over 23.6 minutes. Full details, failure cases and fixes: [`evidence/README.md`](evidence/README.md).
 
+**Walkthrough video (4 min):** https://drive.google.com/file/d/1WjsYa3y4uELvf7ZXQRR27G5zvZbNzBW6/view
+
 See [`docs/TECHNICAL.md`](docs/TECHNICAL.md) for design decisions, assumptions, variation strategy,
 reused components and the models used.
 
