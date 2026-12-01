@@ -1,0 +1,370 @@
+{
+  "accepted": [
+    {
+      "title": "ByteSize parameter type for human-readable sizes",
+      "category": "parameter-types",
+      "kind": "new_feature",
+      "summary": "Add a click.ByteSize ParamType that converts strings like '512', '10K', '1.5MB', '2GiB' to an int number of bytes. Users regularly hand-roll this for cache/upload limits. It supports both SI (kB, MB = 1000^n) and IEC (KiB, MiB = 1024^n) suffixes, and has a `binary` flag that controls what the bare single-letter suffixes K/M/G mean. It also supports optional min/max bounds, like IntRange.",
+      "public_api": [
+        "click.ByteSize(binary=False, min=None, max=None, clamp=False)",
+        "ByteSize.convert",
+        "ByteSize.to_info_dict"
+      ],
+      "new_symbols": [
+        "ByteSize"
+      ],
+      "modules": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "rules": [
+        "Bare integers are bytes; a trailing 'B' is optional and case-insensitive",
+        "IEC suffixes (KiB/MiB/GiB/TiB) are always powers of 1024; SI suffixes with explicit B (kB/MB/GB) are powers of 1000",
+        "Single-letter K/M/G/T suffixes are 1000-based unless binary=True",
+        "Fractional values are accepted but the result must be a whole number of bytes, otherwise fail",
+        "Negative values, unknown suffixes and empty strings fail with a message naming the input",
+        "min/max bounds are checked after conversion; clamp=True clamps instead of failing",
+        "An int passed as a default passes through unchanged",
+        "to_info_dict reports binary/min/max/clamp; the metavar is SIZE"
+      ],
+      "difficulty": "medium",
+      "realism": 8,
+      "slug": "bytesize-parameter-type-for-human-readab"
+    },
+    {
+      "title": "Split environment variable values with a custom separator",
+      "category": "option-semantics",
+      "kind": "new_feature",
+      "summary": "Options with multiple=True or nargs>1 that read from an environment variable always split the value on whitespace through ParamType.split_envvar_value (Path splits on os.pathsep). That makes values like 'a b,c d' impossible to pass. Add an `envvar_separator` argument to Parameter and Option that overrides how an environment value is split into items, and show it in help next to the env var.",
+      "public_api": [
+        "click.Option(envvar_separator=...)",
+        "click.Argument(envvar_separator=...)",
+        "Parameter.to_info_dict"
+      ],
+      "new_symbols": [
+        "envvar_separator"
+      ],
+      "modules": [
+        "src/click/core.py"
+      ],
+      "rules": [
+        "When envvar_separator is None, the existing type-driven splitting is used unchanged",
+        "A string separator splits the raw env value on exactly that string, and empty items are dropped",
+        "Leading and trailing whitespace of each item is stripped",
+        "For nargs>1 with multiple=True, items are grouped into tuples of nargs, and the wrong count fails with an error that names the env var",
+        "Setting envvar_separator on a single-value parameter (nargs=1, not multiple) raises TypeError at construction",
+        "Applies to auto_envvar_prefix-derived env vars as well as explicit envvar",
+        "Not applied to values that come from default_map or the command line",
+        "to_info_dict includes envvar_separator"
+      ],
+      "difficulty": "medium",
+      "realism": 7,
+      "slug": "split-environment-variable-values-with-a"
+    },
+    {
+      "title": "Control what happens when a single-value option is repeated",
+      "category": "option-semantics",
+      "kind": "new_feature",
+      "summary": "Today a non-multiple option given twice silently keeps the last value, which hides mistakes in long scripted command lines. Add an `on_repeat` setting to Option, with values 'last' (default, current behaviour), 'first', or 'error', so authors can reject or ignore repeated occurrences.",
+      "public_api": [
+        "click.Option(on_repeat='last'|'first'|'error')",
+        "click.option(..., on_repeat=...)"
+      ],
+      "new_symbols": [
+        "on_repeat"
+      ],
+      "modules": [
+        "src/click/core.py",
+        "src/click/parser.py"
+      ],
+      "rules": [
+        "'last' keeps the current behaviour exactly",
+        "'first' keeps the first occurrence and ignores later ones",
+        "'error' raises BadOptionUsage naming the option as the user typed it, for example '--name', when it appears more than once",
+        "Different aliases of the same option (-n and --name) count as repeats of each other",
+        "Feature-switch options sharing a destination name count as repeats when on_repeat='error'",
+        "Invalid on_repeat values, or combining it with multiple=True or count=True, raise TypeError at construction",
+        "Values that come from the environment or defaults never count as repeats",
+        "Exposed in to_info_dict"
+      ],
+      "difficulty": "medium",
+      "realism": 7,
+      "slug": "control-what-happens-when-a-single-value"
+    },
+    {
+      "title": "Declarative conflicts_with / requires option constraints",
+      "category": "parameter-constraints",
+      "kind": "new_feature",
+      "summary": "Mutual exclusion and dependency between options is one of the most requested Click features and is usually built with fragile callbacks. Add `conflicts_with` and `requires` arguments to Option, each a sequence of other parameter names. They are checked after all parameters are processed, and the errors name the options the way the user spells them.",
+      "public_api": [
+        "click.Option(conflicts_with=[...], requires=[...])",
+        "click.option(..., conflicts_with=..., requires=...)"
+      ],
+      "new_symbols": [
+        "conflicts_with",
+        "requires"
+      ],
+      "modules": [
+        "src/click/core.py",
+        "src/click/exceptions.py"
+      ],
+      "rules": [
+        "A constraint applies only when the option was supplied from the command line, an env var or default_map (ParameterSource), not from its plain default",
+        "conflicts_with fails with a UsageError naming both options when both were supplied",
+        "requires fails with a UsageError naming the missing option when the dependency was not supplied",
+        "Constraints are symmetric in the error message regardless of which side declared them",
+        "Referencing an unknown parameter name raises a TypeError when the command is first parsed (or at make_context)",
+        "Checks are skipped during resilient_parsing (completion)",
+        "Eager options like --help still win before constraint checks",
+        "Constraints appear in to_info_dict"
+      ],
+      "difficulty": "medium",
+      "realism": 9,
+      "slug": "declarative-conflicts-with-requires-opti"
+    },
+    {
+      "title": "Subcommand aliases",
+      "category": "command-structure",
+      "kind": "new_feature",
+      "summary": "Let commands declare alternative names, for example 'rm' for 'remove'. Command gets an `aliases` argument, and Group.add_command/@group.command accept it. Resolution, help and error suggestions all take aliases into account, and ctx.invoked_subcommand reports the canonical name.",
+      "public_api": [
+        "click.Command(aliases=[...])",
+        "Group.add_command(cmd, name=None, aliases=None)",
+        "@group.command(aliases=[...])"
+      ],
+      "new_symbols": [
+        "aliases"
+      ],
+      "modules": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "rules": [
+        "Invoking an alias runs the command, and ctx.invoked_subcommand / ctx.info_name use the canonical name",
+        "The help Commands section lists each command once as 'remove (rm, del)'",
+        "An alias that collides with an existing command name or alias raises ValueError when registered",
+        "token_normalize_func is applied to aliases too",
+        "NoSuchCommand suggestions consider aliases",
+        "Hidden commands' aliases are hidden too",
+        "Works in chain mode",
+        "list_commands is unchanged (canonical names only), and get_command resolves aliases"
+      ],
+      "difficulty": "medium",
+      "realism": 9,
+      "slug": "subcommand-aliases"
+    },
+    {
+      "title": "Group subcommands into named help sections",
+      "category": "help-and-formatting",
+      "kind": "new_feature",
+      "summary": "Large CLIs want help output like 'Database commands:' and 'User commands:' instead of one flat Commands list. Add a `help_section` argument to Command. Group.format_commands renders one section per distinct help_section, in first-seen order, and commands without one go in the default 'Commands' section.",
+      "public_api": [
+        "click.Command(help_section=...)",
+        "@group.command(help_section=...)",
+        "Group.format_commands"
+      ],
+      "new_symbols": [
+        "help_section"
+      ],
+      "modules": [
+        "src/click/core.py"
+      ],
+      "rules": [
+        "Commands without help_section appear under the default 'Commands' heading, which comes first",
+        "Named sections appear in the order they are first seen in list_commands order",
+        "Within a section, the order follows list_commands",
+        "Hidden commands are excluded, and a section whose commands are all hidden is not rendered",
+        "Column widths are computed across all sections so descriptions line up",
+        "help_section is included in Command.to_info_dict",
+        "Shell completion and command resolution are unaffected"
+      ],
+      "difficulty": "easy",
+      "realism": 8,
+      "slug": "group-subcommands-into-named-help-sectio"
+    },
+    {
+      "title": "Context.call_on_error callbacks for failed invocations",
+      "category": "context-and-lifecycle",
+      "kind": "new_feature",
+      "summary": "call_on_close runs on every teardown, but users want cleanup such as rollback or deleting partial output that runs only when the command fails. Add Context.call_on_error(f), which registers a callback that receives the exception when the context's block exits with an error. Callbacks run before the close callbacks.",
+      "public_api": [
+        "Context.call_on_error(f)"
+      ],
+      "new_symbols": [
+        "call_on_error"
+      ],
+      "modules": [
+        "src/click/core.py"
+      ],
+      "rules": [
+        "Callbacks run in LIFO order, only when an exception escapes the context's 'with' block",
+        "Each callback receives the exception instance",
+        "Exit with code 0 is not treated as an error, and Exit with a nonzero code is",
+        "Abort, ClickException and arbitrary exceptions all trigger callbacks",
+        "Error callbacks run before close callbacks",
+        "A callback raising does not prevent other error callbacks or close callbacks, and the original exception propagates",
+        "An error in a subcommand triggers both the subcommand's and the parent's error callbacks",
+        "Returns the callback, so it can be used as a decorator"
+      ],
+      "difficulty": "medium",
+      "realism": 7,
+      "slug": "context-call-on-error-callbacks-for-fail"
+    },
+    {
+      "title": "CliRunner terminal size emulation",
+      "category": "testing-utilities",
+      "kind": "new_feature",
+      "summary": "Help wrapping, progress bars and other width-dependent output can't be tested reliably because they depend on the host terminal or COLUMNS. Add a `terminal_size` argument to CliRunner and CliRunner.invoke/isolation that patches shutil.get_terminal_size and sets COLUMNS/LINES during the invocation.",
+      "public_api": [
+        "click.testing.CliRunner(terminal_size=(cols, rows))",
+        "CliRunner.invoke(..., terminal_size=...)",
+        "CliRunner.isolation(..., terminal_size=...)"
+      ],
+      "new_symbols": [
+        "terminal_size"
+      ],
+      "modules": [
+        "src/click/testing.py"
+      ],
+      "rules": [
+        "invoke-level terminal_size overrides the runner-level setting",
+        "shutil.get_terminal_size returns the emulated size inside the invocation and is restored afterwards, even on exceptions",
+        "COLUMNS and LINES env vars are set to match unless explicitly given in env",
+        "Help output wraps at min(cols, max_content_width)",
+        "An explicit terminal_width context setting still takes precedence",
+        "Invalid sizes (non-positive or wrong arity) raise ValueError",
+        "None keeps the current behaviour"
+      ],
+      "difficulty": "medium",
+      "realism": 7,
+      "slug": "clirunner-terminal-size-emulation"
+    },
+    {
+      "title": "Numbered selection prompt",
+      "category": "terminal-ui",
+      "kind": "new_feature",
+      "summary": "Add click.select(text, choices, default=None), which prints a numbered menu and asks the user to pick an entry by number or by exact name. It returns the chosen value. This covers a common interactive need that prompt(type=Choice) handles poorly for long or awkward choice strings.",
+      "public_api": [
+        "click.select(text, choices, default=None, err=False, show_choices=True)"
+      ],
+      "new_symbols": [
+        "select"
+      ],
+      "modules": [
+        "src/click/termui.py",
+        "src/click/__init__.py"
+      ],
+      "rules": [
+        "The menu lists choices as '1) name' lines, followed by a prompt showing the valid range",
+        "Input may be a 1-based index or the exact choice string",
+        "Out-of-range numbers or unknown names print an error and re-prompt",
+        "Empty input returns default when given, otherwise re-prompts",
+        "default may be a choice value or an index and is shown in the prompt",
+        "Non-string choices (e.g. enums) are displayed by name/str and returned as the original object",
+        "EOF or Ctrl-C raises Abort",
+        "An empty choices list raises ValueError",
+        "err=True writes the menu to stderr"
+      ],
+      "difficulty": "medium",
+      "realism": 7,
+      "slug": "numbered-selection-prompt"
+    },
+    {
+      "title": "Position-aware shell completion for Tuple option values",
+      "category": "shell-completion",
+      "kind": "new_feature",
+      "summary": "An option with type=(click.Choice([...]), click.Path()) or nargs>1 currently gets no value completions because Tuple.shell_complete returns nothing. Completion should use the element type for the position currently being completed, so the first value completes choices and the second completes files.",
+      "public_api": [
+        "Tuple.shell_complete",
+        "Option(type=(...)).shell_complete"
+      ],
+      "new_symbols": [],
+      "modules": [
+        "src/click/types.py",
+        "src/click/shell_completion.py",
+        "src/click/core.py"
+      ],
+      "rules": [
+        "The position is the number of values already given for the current occurrence of the option",
+        "Choice elements complete matching choices; Path/File elements return a 'file' or 'dir' CompletionItem",
+        "Elements without completion support yield no items",
+        "Works for both options and nargs>1 arguments",
+        "With multiple=True, each new occurrence starts again at position 0",
+        "A custom shell_complete callback on the parameter still overrides type completion",
+        "The '--opt=value' form completes the first element"
+      ],
+      "difficulty": "hard",
+      "realism": 6,
+      "slug": "position-aware-shell-completion-for-tupl"
+    },
+    {
+      "title": "Exit with code 130 on Ctrl+C instead of 1",
+      "category": "errors-and-exit",
+      "kind": "behavior_change",
+      "summary": "Command.main currently turns KeyboardInterrupt into Abort and exits with code 1, so shells and scripts can't tell a user interrupt from a generic failure. The Unix convention is 128+SIGINT = 130. Change standalone mode to exit 130 when the abort came from a KeyboardInterrupt (including a ^C at prompt/confirm), while EOFError and explicit Abort keep exit code 1.",
+      "public_api": [
+        "Command.main",
+        "click.Abort",
+        "click.prompt",
+        "click.confirm"
+      ],
+      "new_symbols": [],
+      "modules": [
+        "src/click/core.py",
+        "src/click/termui.py",
+        "src/click/exceptions.py"
+      ],
+      "rules": [
+        "A KeyboardInterrupt raised in the command callback exits with code 130 and prints 'Aborted!'",
+        "^C at prompt()/confirm()/pause, which is converted to Abort, also exits with code 130 because the Abort keeps its cause",
+        "EOFError (^D) at a prompt still exits with code 1",
+        "An explicit raise click.Abort() still exits with code 1",
+        "standalone_mode=False still re-raises the original exception or Abort unchanged",
+        "CliRunner.invoke reports exit_code 130 for interrupt aborts"
+      ],
+      "difficulty": "medium",
+      "realism": 8,
+      "slug": "exit-with-code-130-on-ctrl-c-instead-of"
+    },
+    {
+      "title": "Don't suggest hidden options or commands in 'did you mean' errors",
+      "category": "errors-and-exit",
+      "kind": "behavior_change",
+      "summary": "NoSuchOption suggestions come from the parser's full option table and NoSuchCommand suggestions from self.commands, so typos can surface hidden or internal options and commands in error messages. Change the suggestions to include only visible names, and also take aliases' secondary option names into account correctly.",
+      "public_api": [
+        "click.NoSuchOption",
+        "click.NoSuchCommand",
+        "Group.resolve_command"
+      ],
+      "new_symbols": [],
+      "modules": [
+        "src/click/parser.py",
+        "src/click/core.py",
+        "src/click/exceptions.py"
+      ],
+      "rules": [
+        "Options with hidden=True are never offered as 'Did you mean' possibilities",
+        "Hidden subcommands are never offered as possibilities in NoSuchCommand",
+        "Typing a hidden option or command exactly still works",
+        "A visible secondary name of a flag (--no-x) is still suggested when its option is visible",
+        "When the only close matches are hidden, the message has no suggestion suffix",
+        "Suggestions in short-option clusters are unaffected",
+        "The possibilities attribute reflects the filtered list"
+      ],
+      "difficulty": "easy",
+      "realism": 7,
+      "slug": "don-t-suggest-hidden-options-or-commands"
+    }
+  ],
+  "rejected": [],
+  "selected": [
+    "exit-with-code-130-on-ctrl-c-instead-of",
+    "bytesize-parameter-type-for-human-readab",
+    "clirunner-terminal-size-emulation",
+    "subcommand-aliases",
+    "position-aware-shell-completion-for-tupl",
+    "control-what-happens-when-a-single-value",
+    "numbered-selection-prompt",
+    "declarative-conflicts-with-requires-opti"
+  ]
+}

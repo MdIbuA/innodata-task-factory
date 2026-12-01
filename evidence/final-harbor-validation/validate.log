@@ -1,0 +1,99 @@
+04:18:24 INFO  [MainThread] harbor validation: 6 tasks x nop/oracle
+04:19:50 INFO  [MainThread]   click-bytesize-parameter-type-for-human-readab          nop    reward=0.0 expected=0.0 PASS
+04:19:50 INFO  [MainThread]   click-bytesize-parameter-type-for-human-readab          oracle reward=1.0 expected=1.0 PASS
+04:19:50 INFO  [MainThread]   click-clirunner-terminal-size-emulation                 nop    reward=0.0 expected=0.0 PASS
+04:19:50 INFO  [MainThread]   click-clirunner-terminal-size-emulation                 oracle reward=1.0 expected=1.0 PASS
+04:19:50 INFO  [MainThread]   click-control-what-happens-when-a-single-value          nop    reward=0.0 expected=0.0 PASS
+04:19:50 INFO  [MainThread]   click-control-what-happens-when-a-single-value          oracle reward=1.0 expected=1.0 PASS
+04:19:50 INFO  [MainThread]   click-exit-with-code-130-on-ctrl-c-instead-of           nop    reward=0.0 expected=0.0 PASS
+04:19:50 INFO  [MainThread]   click-exit-with-code-130-on-ctrl-c-instead-of           oracle reward=1.0 expected=1.0 PASS
+04:19:50 INFO  [MainThread]   click-position-aware-shell-completion-for-tupl          nop    reward=0.0 expected=0.0 PASS
+04:19:50 INFO  [MainThread]   click-position-aware-shell-completion-for-tupl          oracle reward=1.0 expected=1.0 PASS
+04:19:50 INFO  [MainThread]   click-subcommand-aliases                                nop    reward=0.0 expected=0.0 PASS
+04:19:50 INFO  [MainThread]   click-subcommand-aliases                                oracle reward=1.0 expected=1.0 PASS
+[
+ {
+  "task": "click-bytesize-parameter-type-for-human-readab",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "pass": true
+ },
+ {
+  "task": "click-bytesize-parameter-type-for-human-readab",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "pass": true
+ },
+ {
+  "task": "click-clirunner-terminal-size-emulation",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "pass": true
+ },
+ {
+  "task": "click-clirunner-terminal-size-emulation",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "pass": true
+ },
+ {
+  "task": "click-control-what-happens-when-a-single-value",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "pass": true
+ },
+ {
+  "task": "click-control-what-happens-when-a-single-value",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "pass": true
+ },
+ {
+  "task": "click-exit-with-code-130-on-ctrl-c-instead-of",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "pass": true
+ },
+ {
+  "task": "click-exit-with-code-130-on-ctrl-c-instead-of",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "pass": true
+ },
+ {
+  "task": "click-position-aware-shell-completion-for-tupl",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "pass": true
+ },
+ {
+  "task": "click-position-aware-shell-completion-for-tupl",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "pass": true
+ },
+ {
+  "task": "click-subcommand-aliases",
+  "agent": "nop",
+  "reward": 0.0,
+  "expected": 0.0,
+  "pass": true
+ },
+ {
+  "task": "click-subcommand-aliases",
+  "agent": "oracle",
+  "reward": 1.0,
+  "expected": 1.0,
+  "pass": true
+ }
+]

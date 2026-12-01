@@ -1,0 +1,60 @@
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_unknown_units_fail[1kibi]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_invalid_message_uses_original_unstripped_value
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_fractional_bytes_fail[1.5]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_fractional_bytes_fail[0.1KiB]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_fractional_bytes_fail[0.1]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_fractional_bytes_fail[1.50]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_fractional_bytes_fail[0.0001KB]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_fractional_bytes_fail[1.1KiB]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_fractional_bytes_fail[ 0.5 ]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_fractional_depends_on_binary_flag
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_int_input_returned_unchanged
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_negative_int_fails
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_other_types_fail[1.0]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_other_types_fail[1.5]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_other_types_fail[10K]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_other_types_fail[None]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_other_types_fail[value4]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_other_types_fail[value5]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_bounds_with_int_input
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_out_of_range_fails_with_intrange_message[kwargs0-2K-2000 is not in the range x<=1024.]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_out_of_range_fails_with_intrange_message[kwargs1-2KiB-2048 is not in the range 0<=x<=1024.]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_out_of_range_fails_with_intrange_message[kwargs2-999-999 is not in the range x>=1000.]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_out_of_range_fails_with_intrange_message[kwargs3-1KiB-1024 is not in the range x>=2048.]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_out_of_range_fails_with_intrange_message[kwargs4- 5 B -5 is not in the range 10<=x<=20.]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_out_of_range_fails_with_intrange_message[kwargs5-2K-2048 is not in the range 1<=x<=1024.]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_bounds_are_inclusive
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_clamp_returns_bounds
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_clamp_does_not_mask_invalid_input
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_get_metavar_and_help_output
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_to_info_dict
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_command_line_usage
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_command_line_errors[10X-Error: Invalid value for '--limit': '10X' is not a valid byte size.]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_command_line_errors[1.5-Error: Invalid value for '--limit': '1.5' is not a whole number of bytes.]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_command_line_errors[2K-Error: Invalid value for '--limit': 2000 is not in the range x<=1024.]
+FAILED tests/test_feature_bytesize_parameter_type_for_human_readab.py::test_string_default_and_argument_and_envvar
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]
+163 failed, 2411 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.75s

@@ -1,0 +1,3 @@
+ M CHANGES.md
+ M docs/testing.md
+ M src/click/testing.py

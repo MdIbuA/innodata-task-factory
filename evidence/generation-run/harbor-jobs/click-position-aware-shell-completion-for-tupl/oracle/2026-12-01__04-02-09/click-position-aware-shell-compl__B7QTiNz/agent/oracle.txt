@@ -1,0 +1,4 @@
+ M CHANGES.md
+ M docs/shell-completion.md
+ M src/click/shell_completion.py
+ M src/click/types.py

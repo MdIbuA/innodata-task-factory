@@ -1,0 +1,60 @@
+    assert pager == expected_pager, (
+E   AssertionError: Unexpected pager output in test case 'Writing to stderr during generator execution'
+E   assert '' == 'testtest\n'
+E     
+E     - testtest
+=========================== short test summary info ============================
+FAILED tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-None]
+FAILED tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-1]
+FAILED tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-None]
+FAILED tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]
+FAILED tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_in_callback_exits_130
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_anywhere_exits_130[type-conversion]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_anywhere_exits_130[param-callback]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_anywhere_exits_130[context-teardown]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_anywhere_exits_130[subcommand]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_calls_sys_exit_130
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_raises_abort_caused_by_interrupt[prompt]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_raises_abort_caused_by_interrupt[prompt-hidden]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_raises_abort_caused_by_interrupt[confirm]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_raises_abort_caused_by_interrupt[confirm-abort]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_in_standalone_exits_130[prompt]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_in_standalone_exits_130[prompt-hidden]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_in_standalone_exits_130[confirm]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_option_prompt_interrupt_exits_130
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_abort_exit_code_depends_on_explicit_cause[from-interrupt]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_abort_exit_code_depends_on_explicit_cause[from-interrupt-subclass]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_non_standalone_prompt_interrupt_propagates_abort_with_cause
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_late_interrupt_keeps_chosen_exit_code[interrupt-KeyboardInterrupt]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_late_interrupt_keeps_chosen_exit_code[interrupt-EOFError]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_late_interrupt_keeps_chosen_exit_code[abort-from-interrupt-KeyboardInterrupt]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_late_interrupt_keeps_chosen_exit_code[abort-from-interrupt-EOFError]
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_late_interrupt_at_prompt_keeps_130
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_cli_runner_reports_system_exit_130
+FAILED tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_abort_class_unchanged_and_documented
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]
+53 failed, 2431 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.88s

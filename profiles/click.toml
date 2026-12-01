@@ -1,0 +1,36 @@
+# Repository profile: everything the factory needs to know about one target repo.
+name = "click"
+display_name = "pallets/click"
+repo_url = "https://github.com/pallets/click.git"
+# Baseline: release tag 8.5.1 (resolved to a full 40-char SHA at runtime and pinned in task.toml).
+base_ref = "8.5.1"
+# Upstream branch used for the "feature must not exist upstream" leak check.
+upstream_ref = "origin/main"
+license = "BSD-3-Clause"
+language = "python"
+
+base_image = "python:3.12-bookworm"
+install_cmd = "pip install --no-cache-dir -e . pytest==9.0.2"
+workdir = "/app"
+
+source_dirs = ["src/click"]
+test_dir = "tests"
+# Files restored from the base commit before grading, so an agent cannot alter the test harness.
+protected_paths = ["tests", "pyproject.toml"]
+changelog = "CHANGES.md"
+# Files that belong to a reference solution (everything else, e.g. tests/, is not shipped in solution.patch).
+solution_paths = ["src", "docs", "CHANGES.md"]
+
+# Feature taxonomy used to force variety across the generated tasks.
+categories = [
+  "parameter-types: new or extended ParamType conversion/validation behaviour",
+  "option-semantics: how options are declared, defaulted, combined, counted, sourced from env",
+  "parameter-constraints: rules across several parameters (mutual exclusion, dependencies, groups)",
+  "command-structure: groups, subcommand lookup/resolution, chaining, aliases, invocation flow",
+  "help-and-formatting: help pages, usage lines, sections, formatter behaviour",
+  "context-and-lifecycle: Context settings, callbacks, resource handling, result processing",
+  "testing-utilities: click.testing.CliRunner and Result capabilities",
+  "terminal-ui: prompts, confirmations, styling, progress bars, editors, pagers",
+  "shell-completion: completion items, sources and shell integration",
+  "errors-and-exit: exception types, error messages, exit codes, error reporting",
+]

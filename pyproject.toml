@@ -1,0 +1,22 @@
+[project]
+name = "innodata-task-factory"
+version = "0.1.0"
+description = "Automated feature-development task factory producing Harbor 0.25.x task packages"
+requires-python = ">=3.11"
+dependencies = ["harbor==0.25.*"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+taskfactory = "factory.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["factory*"]
+
+[tool.setuptools.package-data]
+factory = ["assets/*"]

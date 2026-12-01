@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "/tmp/claude-0/final-jobs/click-position-aware-shell-completion-for-tupl/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-6dsnt_1d/click-position-aware-shell-completion-for-tupl"
+        }
+    ]
+}

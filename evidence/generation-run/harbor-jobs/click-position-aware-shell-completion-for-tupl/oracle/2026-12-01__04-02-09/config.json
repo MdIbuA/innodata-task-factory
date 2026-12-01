@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "/home/user/task-factory/runs/20261201-034640/harbor-jobs/click-position-aware-shell-completion-for-tupl/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-i2_3091j/click-position-aware-shell-completion-for-tupl"
+        }
+    ]
+}

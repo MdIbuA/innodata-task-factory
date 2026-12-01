@@ -1,0 +1,14 @@
+{
+  "run_id": "20261201-034640",
+  "profile": "pallets/click",
+  "base_ref": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "model": "claude-code default",
+  "harbor_version": "0.25.0",
+  "image": "taskfactory/click:cf19179e8e2f-69c880a8e0",
+  "wall_minutes": 23.6,
+  "notes": [
+    "Initial run: 16.3 min (5 tasks built, 1 failed: Ctrl-C task crashed on a hanging mutant).",
+    "Rebuild of the Ctrl-C candidate after the timeout fix: 7.3 min (`taskfactory build`)."
+  ]
+}

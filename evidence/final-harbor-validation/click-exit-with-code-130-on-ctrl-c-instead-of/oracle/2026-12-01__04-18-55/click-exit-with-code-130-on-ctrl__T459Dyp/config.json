@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-eq6vtfbt/click-exit-with-code-130-on-ctrl-c-instead-of"
+    },
+    "trial_name": "click-exit-with-code-130-on-ctrl__T459Dyp",
+    "trials_dir": "/tmp/claude-0/final-jobs/click-exit-with-code-130-on-ctrl-c-instead-of/oracle/2026-12-01__04-18-55",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0d42d285-5427-40e3-b37c-4a6dc393c021"
+}

@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "/tmp/claude-0/final-jobs/click-subcommand-aliases/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-a8yz5cma/click-subcommand-aliases"
+        }
+    ]
+}

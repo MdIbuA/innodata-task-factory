@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-uf8duxyg/click-bytesize-parameter-type-for-human-readab"
+    },
+    "trial_name": "click-bytesize-parameter-type-fo__N7DNRB8",
+    "trials_dir": "/home/user/task-factory/runs/20261201-034640/harbor-jobs/click-bytesize-parameter-type-for-human-readab/oracle/2026-12-01__04-01-42",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "21a49f3d-ae43-4f3f-a227-2d055073e9e0"
+}

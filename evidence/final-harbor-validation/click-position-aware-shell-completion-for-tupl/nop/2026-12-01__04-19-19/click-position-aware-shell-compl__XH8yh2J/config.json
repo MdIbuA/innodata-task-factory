@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-6dsnt_1d/click-position-aware-shell-completion-for-tupl"
+    },
+    "trial_name": "click-position-aware-shell-compl__XH8yh2J",
+    "trials_dir": "/tmp/claude-0/final-jobs/click-position-aware-shell-completion-for-tupl/nop/2026-12-01__04-19-19",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "483030e7-6931-4947-bf09-c604dcaf6bde"
+}

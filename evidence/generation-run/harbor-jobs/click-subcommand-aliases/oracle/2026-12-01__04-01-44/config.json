@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "/home/user/task-factory/runs/20261201-034640/harbor-jobs/click-subcommand-aliases/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-escfqegw/click-subcommand-aliases"
+        }
+    ]
+}

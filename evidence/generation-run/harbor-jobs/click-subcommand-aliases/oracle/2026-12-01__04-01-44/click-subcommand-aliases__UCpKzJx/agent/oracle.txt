@@ -1,0 +1,3 @@
+ M CHANGES.md
+ M docs/commands-and-groups.md
+ M src/click/core.py

@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "/home/user/task-factory/runs/20261201-034640/harbor-jobs/click-control-what-happens-when-a-single-value/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-q1n3obt8/click-control-what-happens-when-a-single-value"
+        }
+    ]
+}

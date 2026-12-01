@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-a8yz5cma/click-subcommand-aliases"
+    },
+    "trial_name": "click-subcommand-aliases__n79kno3",
+    "trials_dir": "/tmp/claude-0/final-jobs/click-subcommand-aliases/nop/2026-12-01__04-19-22",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "537786b1-fcbc-40f1-aa21-4d69a4dcfd08"
+}

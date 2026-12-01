@@ -1,0 +1,60 @@
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_single_occurrence_is_fine
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_raises_bad_option_usage_naming_second_occurrence[args0---name]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_raises_bad_option_usage_naming_second_occurrence[args1---name]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_raises_bad_option_usage_naming_second_occurrence[args2---name]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_raises_bad_option_usage_naming_second_occurrence[args3--n]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_raises_bad_option_usage_naming_second_occurrence[args4--n]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_raises_bad_option_usage_naming_second_occurrence[args5--n]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_in_standalone_mode_off_propagates
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_boolean_flag_pair_counts_as_same_option[args0---no-shout]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_boolean_flag_pair_counts_as_same_option[args1---shout]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_boolean_flag_pair_counts_as_same_option[args2---shout]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_does_not_affect_other_options
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_feature_switch_error_example
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_feature_switch_later_option_setting_decides
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_feature_switch_first_keeps_earlier_value
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_envvar_plus_commandline_is_not_repeat
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_auto_envvar_default_map_and_default_not_counted
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_prompt_not_counted_as_occurrence
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_valid_values_accepted_and_stored[last]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_valid_values_accepted_and_stored[first]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_valid_values_accepted_and_stored[error]
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_first_with_nargs_keeps_full_first_tuple
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_with_nargs_repeat
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_first_conversion_callback_and_source_as_if_given_once
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_error_does_not_invoke_callback_or_command
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_parameter_source_commandline_for_error_single_use
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_to_info_dict_default_and_argument_has_no_key
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_command_info_dict_includes_on_repeat
+FAILED tests/test_feature_control_what_happens_when_a_single_value.py::test_group_and_subcommand_options_are_not_repeats
+FAILED tests/test_info_dict.py::test_parameter[Option] - AssertionError: asse...
+FAILED tests/test_info_dict.py::test_parameter[Flag Option] - AssertionError:...
+FAILED tests/test_info_dict.py::test_command[Command] - AssertionError: asser...
+FAILED tests/test_info_dict.py::test_command[Group] - AssertionError: assert ...
+FAILED tests/test_info_dict.py::test_command[Nested Group] - AssertionError: ...
+FAILED tests/test_info_dict.py::test_context - AssertionError: assert {'allow...
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]
+66 failed, 2419 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.06s

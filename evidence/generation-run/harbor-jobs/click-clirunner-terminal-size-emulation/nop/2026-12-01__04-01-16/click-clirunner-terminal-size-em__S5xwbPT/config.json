@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-11yamk33/click-clirunner-terminal-size-emulation"
+    },
+    "trial_name": "click-clirunner-terminal-size-em__S5xwbPT",
+    "trials_dir": "/home/user/task-factory/runs/20261201-034640/harbor-jobs/click-clirunner-terminal-size-emulation/nop/2026-12-01__04-01-16",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e4e3bacc-6044-42ab-9bcd-332672dfa2da"
+}

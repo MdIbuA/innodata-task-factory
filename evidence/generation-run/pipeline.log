@@ -1,0 +1,80 @@
+03:46:45 INFO  [MainThread] run 20261201-034640: pallets/click @ cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+03:46:45 INFO  [MainThread] [_factory] propose: agent started (read-only)
+03:48:36 INFO  [MainThread] [_factory] propose: done ok=True cost=$0.67 turns=14 112s
+03:48:36 INFO  [MainThread] proposed 12, rejected 0 (upstream leak), selected 8
+03:48:36 INFO  [task_1] [bytesize-parameter-type-for-human-readab] spec: agent started (read-only)
+03:48:36 INFO  [task_0] [exit-with-code-130-on-ctrl-c-instead-of] spec: agent started (read-only)
+03:48:36 INFO  [task_2] [clirunner-terminal-size-emulation] spec: agent started (read-only)
+03:49:13 INFO  [task_0] [exit-with-code-130-on-ctrl-c-instead-of] spec: done ok=True cost=$0.29 turns=5 37s
+03:49:13 INFO  [ThreadPoolExecutor-0_0] [exit-with-code-130-on-ctrl-c-instead-of] implement: agent started (edit)
+03:49:13 INFO  [ThreadPoolExecutor-0_1] [exit-with-code-130-on-ctrl-c-instead-of] tests: agent started (edit)
+03:49:14 INFO  [task_2] [clirunner-terminal-size-emulation] spec: done ok=True cost=$0.29 turns=4 38s
+03:49:14 INFO  [ThreadPoolExecutor-1_0] [clirunner-terminal-size-emulation] implement: agent started (edit)
+03:49:14 INFO  [ThreadPoolExecutor-1_1] [clirunner-terminal-size-emulation] tests: agent started (edit)
+03:49:26 INFO  [task_1] [bytesize-parameter-type-for-human-readab] spec: done ok=True cost=$0.34 turns=7 50s
+03:49:26 INFO  [ThreadPoolExecutor-2_1] [bytesize-parameter-type-for-human-readab] tests: agent started (edit)
+03:49:26 INFO  [ThreadPoolExecutor-2_0] [bytesize-parameter-type-for-human-readab] implement: agent started (edit)
+03:50:39 INFO  [ThreadPoolExecutor-2_1] [bytesize-parameter-type-for-human-readab] tests: done ok=True cost=$0.34 turns=11 73s
+03:50:46 INFO  [ThreadPoolExecutor-0_0] [exit-with-code-130-on-ctrl-c-instead-of] implement: done ok=True cost=$0.63 turns=26 92s
+03:50:47 INFO  [ThreadPoolExecutor-1_1] [clirunner-terminal-size-emulation] tests: done ok=True cost=$0.42 turns=17 93s
+03:51:00 INFO  [ThreadPoolExecutor-0_1] [exit-with-code-130-on-ctrl-c-instead-of] tests: done ok=True cost=$0.77 turns=22 107s
+03:51:08 INFO  [ThreadPoolExecutor-1_0] [clirunner-terminal-size-emulation] implement: done ok=True cost=$0.62 turns=18 114s
+03:51:08 INFO  [ThreadPoolExecutor-2_0] [bytesize-parameter-type-for-human-readab] implement: done ok=True cost=$0.55 turns=22 102s
+03:51:41 INFO  [task_2] [clirunner-terminal-size-emulation] audit: agent started (read-only)
+03:51:53 INFO  [task_2] [clirunner-terminal-size-emulation] audit: done ok=True cost=$0.29 turns=3 12s
+03:51:55 INFO  [task_1] [bytesize-parameter-type-for-human-readab] audit: agent started (read-only)
+03:52:24 INFO  [task_2] [clirunner-terminal-size-emulation] BUILT: f2p=86 p2p=2412 kill=0.83 cost=$1.62
+03:52:24 INFO  [MainThread] progress: 1/5 built, 2 running, 5 spare candidates left
+03:52:24 INFO  [task_2] [subcommand-aliases] spec: agent started (read-only)
+03:52:27 INFO  [task_1] [bytesize-parameter-type-for-human-readab] audit: done ok=True cost=$0.23 turns=3 32s
+03:53:00 INFO  [task_1] [bytesize-parameter-type-for-human-readab] BUILT: f2p=139 p2p=2411 kill=0.93 cost=$1.46
+03:53:00 INFO  [MainThread] progress: 2/5 built, 2 running, 4 spare candidates left
+03:53:00 INFO  [task_1] [position-aware-shell-completion-for-tupl] spec: agent started (read-only)
+03:53:13 INFO  [task_2] [subcommand-aliases] spec: done ok=True cost=$0.24 turns=5 49s
+03:53:13 INFO  [ThreadPoolExecutor-6_1] [subcommand-aliases] tests: agent started (edit)
+03:53:13 INFO  [ThreadPoolExecutor-6_0] [subcommand-aliases] implement: agent started (edit)
+03:53:52 INFO  [task_1] [position-aware-shell-completion-for-tupl] spec: done ok=True cost=$0.24 turns=7 52s
+03:53:52 INFO  [ThreadPoolExecutor-7_0] [position-aware-shell-completion-for-tupl] implement: agent started (edit)
+03:53:52 INFO  [ThreadPoolExecutor-7_1] [position-aware-shell-completion-for-tupl] tests: agent started (edit)
+03:55:03 INFO  [ThreadPoolExecutor-7_1] [position-aware-shell-completion-for-tupl] tests: done ok=True cost=$0.36 turns=9 70s
+03:55:27 INFO  [ThreadPoolExecutor-6_1] [subcommand-aliases] tests: done ok=True cost=$0.59 turns=15 134s
+03:56:16 WARNING [task_0] [exit-with-code-130-on-ctrl-c-instead-of] FAILED: Command '['docker', 'run', '--rm', '--network', 'none', '-v', '/home/user/task-factory/runs/20261201-034640/tasks/exit-with-code-130-on-ctrl-c-instead-of/bundle-mut:/tests:ro', '-v', '/tmp/tf-probe-gy672vj6/patches:/patches:ro', '-v', '/tmp/tf-probe-gy672vj6/out:/out', 'taskfactory/click:cf19179e8e2f-69c880a8e0', 'bash', '-c', "cd /app && git apply --whitespace=nowarn /patches/00.patch || { echo P
+03:56:16 INFO  [MainThread] progress: 2/5 built, 2 running, 3 spare candidates left
+03:56:16 INFO  [task_0] [control-what-happens-when-a-single-value] spec: agent started (read-only)
+03:56:21 INFO  [ThreadPoolExecutor-6_0] [subcommand-aliases] implement: done ok=True cost=$1.00 turns=36 188s
+03:56:29 INFO  [ThreadPoolExecutor-7_0] [position-aware-shell-completion-for-tupl] implement: done ok=True cost=$0.96 turns=46 157s
+03:56:46 INFO  [task_1] [position-aware-shell-completion-for-tupl] adjudicate1: agent started (edit)
+03:56:58 INFO  [task_0] [control-what-happens-when-a-single-value] spec: done ok=True cost=$0.20 turns=9 43s
+03:56:58 INFO  [ThreadPoolExecutor-9_0] [control-what-happens-when-a-single-value] implement: agent started (edit)
+03:56:58 INFO  [ThreadPoolExecutor-9_1] [control-what-happens-when-a-single-value] tests: agent started (edit)
+03:57:02 INFO  [task_2] [subcommand-aliases] audit: agent started (read-only)
+03:57:25 INFO  [task_1] [position-aware-shell-completion-for-tupl] adjudicate1: done ok=True cost=$0.20 turns=9 39s
+03:57:51 INFO  [task_2] [subcommand-aliases] audit: done ok=True cost=$0.33 turns=4 49s
+03:57:51 INFO  [task_1] [position-aware-shell-completion-for-tupl] strengthen: agent started (edit)
+03:58:23 INFO  [task_2] [subcommand-aliases] BUILT: f2p=44 p2p=2413 kill=0.90 cost=$2.16
+03:58:23 INFO  [ThreadPoolExecutor-9_1] [control-what-happens-when-a-single-value] tests: done ok=True cost=$0.37 turns=8 84s
+03:58:23 INFO  [MainThread] progress: 3/5 built, 2 running, 2 spare candidates left
+03:59:10 INFO  [ThreadPoolExecutor-9_0] [control-what-happens-when-a-single-value] implement: done ok=True cost=$0.78 turns=37 132s
+03:59:18 INFO  [task_1] [position-aware-shell-completion-for-tupl] strengthen: done ok=True cost=$0.44 turns=13 87s
+03:59:26 INFO  [task_0] [control-what-happens-when-a-single-value] adjudicate1: agent started (edit)
+03:59:45 INFO  [task_1] [position-aware-shell-completion-for-tupl] audit: agent started (read-only)
+04:00:01 INFO  [task_1] [position-aware-shell-completion-for-tupl] audit: done ok=True cost=$0.18 turns=3 16s
+04:00:03 INFO  [task_0] [control-what-happens-when-a-single-value] adjudicate1: done ok=True cost=$0.17 turns=7 37s
+04:00:29 INFO  [task_0] [control-what-happens-when-a-single-value] audit: agent started (read-only)
+04:00:33 INFO  [task_1] [position-aware-shell-completion-for-tupl] BUILT: f2p=39 p2p=2417 kill=0.74 cost=$2.37
+04:00:33 INFO  [MainThread] progress: 4/5 built, 1 running, 2 spare candidates left
+04:00:43 INFO  [task_0] [control-what-happens-when-a-single-value] audit: done ok=True cost=$0.22 turns=5 14s
+04:01:15 INFO  [task_0] [control-what-happens-when-a-single-value] BUILT: f2p=42 p2p=2419 kill=0.95 cost=$1.74
+04:01:15 INFO  [MainThread] progress: 5/5 built, 0 running, 2 spare candidates left
+04:01:15 INFO  [MainThread] harbor validation: 5 tasks x nop/oracle
+04:02:58 INFO  [MainThread]   click-clirunner-terminal-size-emulation                 nop    reward=0.0 expected=0.0 PASS
+04:02:58 INFO  [MainThread]   click-clirunner-terminal-size-emulation                 oracle reward=1.0 expected=1.0 PASS
+04:02:58 INFO  [MainThread]   click-bytesize-parameter-type-for-human-readab          nop    reward=0.0 expected=0.0 PASS
+04:02:58 INFO  [MainThread]   click-bytesize-parameter-type-for-human-readab          oracle reward=1.0 expected=1.0 PASS
+04:02:58 INFO  [MainThread]   click-subcommand-aliases                                nop    reward=0.0 expected=0.0 PASS
+04:02:58 INFO  [MainThread]   click-subcommand-aliases                                oracle reward=1.0 expected=1.0 PASS
+04:02:58 INFO  [MainThread]   click-position-aware-shell-completion-for-tupl          nop    reward=0.0 expected=0.0 PASS
+04:02:58 INFO  [MainThread]   click-position-aware-shell-completion-for-tupl          oracle reward=1.0 expected=1.0 PASS
+04:02:58 INFO  [MainThread]   click-control-what-happens-when-a-single-value          nop    reward=0.0 expected=0.0 PASS
+04:02:58 INFO  [MainThread]   click-control-what-happens-when-a-single-value          oracle reward=1.0 expected=1.0 PASS
+04:02:58 INFO  [MainThread] report: /home/user/task-factory/runs/20261201-034640/VALIDATION_REPORT.md

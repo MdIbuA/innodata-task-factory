@@ -1,0 +1,13 @@
+04:03:06 INFO  [task_0] [exit-with-code-130-on-ctrl-c-instead-of] spec: agent started (read-only)
+04:03:43 INFO  [task_0] [exit-with-code-130-on-ctrl-c-instead-of] spec: done ok=True cost=$0.13 turns=4 36s
+04:03:43 INFO  [ThreadPoolExecutor-0_0] [exit-with-code-130-on-ctrl-c-instead-of] implement: agent started (edit)
+04:03:43 INFO  [ThreadPoolExecutor-0_1] [exit-with-code-130-on-ctrl-c-instead-of] tests: agent started (edit)
+04:05:05 INFO  [ThreadPoolExecutor-0_0] [exit-with-code-130-on-ctrl-c-instead-of] implement: done ok=True cost=$0.42 turns=17 83s
+04:05:47 INFO  [ThreadPoolExecutor-0_1] [exit-with-code-130-on-ctrl-c-instead-of] tests: done ok=True cost=$0.70 turns=21 125s
+04:09:03 INFO  [task_0] [exit-with-code-130-on-ctrl-c-instead-of] audit: agent started (read-only)
+04:09:31 INFO  [task_0] [exit-with-code-130-on-ctrl-c-instead-of] audit: done ok=True cost=$0.26 turns=3 29s
+04:09:59 INFO  [task_0] [exit-with-code-130-on-ctrl-c-instead-of] BUILT: f2p=29 p2p=2431 kill=1.00 cost=$1.50
+04:09:59 INFO  [MainThread] harbor validation: 1 tasks x nop/oracle
+04:10:25 INFO  [MainThread]   click-exit-with-code-130-on-ctrl-c-instead-of           nop    reward=0.0 expected=0.0 PASS
+04:10:25 INFO  [MainThread]   click-exit-with-code-130-on-ctrl-c-instead-of           oracle reward=1.0 expected=1.0 PASS
+04:10:25 INFO  [MainThread] report: /home/user/task-factory/runs/20261201-034640/VALIDATION_REPORT.md

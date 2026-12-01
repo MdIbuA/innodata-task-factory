@@ -1,0 +1,219 @@
+[
+  {
+    "task": "_factory",
+    "stage": "propose",
+    "cost_usd": 0.668936,
+    "turns": 14,
+    "seconds": 111.7448160648346
+  },
+  {
+    "task": "exit-with-code-130-on-ctrl-c-instead-of",
+    "stage": "spec",
+    "cost_usd": 0.2945048,
+    "turns": 5,
+    "seconds": 36.66905879974365
+  },
+  {
+    "task": "clirunner-terminal-size-emulation",
+    "stage": "spec",
+    "cost_usd": 0.2943672,
+    "turns": 4,
+    "seconds": 37.87797808647156
+  },
+  {
+    "task": "bytesize-parameter-type-for-human-readab",
+    "stage": "spec",
+    "cost_usd": 0.33946380000000004,
+    "turns": 7,
+    "seconds": 49.63228917121887
+  },
+  {
+    "task": "bytesize-parameter-type-for-human-readab",
+    "stage": "tests",
+    "cost_usd": 0.33502999999999994,
+    "turns": 11,
+    "seconds": 72.95634651184082
+  },
+  {
+    "task": "exit-with-code-130-on-ctrl-c-instead-of",
+    "stage": "implement",
+    "cost_usd": 0.6256644000000001,
+    "turns": 26,
+    "seconds": 92.36990880966187
+  },
+  {
+    "task": "clirunner-terminal-size-emulation",
+    "stage": "tests",
+    "cost_usd": 0.41633679999999995,
+    "turns": 17,
+    "seconds": 92.60849618911743
+  },
+  {
+    "task": "exit-with-code-130-on-ctrl-c-instead-of",
+    "stage": "tests",
+    "cost_usd": 0.7747303999999999,
+    "turns": 22,
+    "seconds": 106.55899858474731
+  },
+  {
+    "task": "clirunner-terminal-size-emulation",
+    "stage": "implement",
+    "cost_usd": 0.6216366000000001,
+    "turns": 18,
+    "seconds": 113.60231685638428
+  },
+  {
+    "task": "bytesize-parameter-type-for-human-readab",
+    "stage": "implement",
+    "cost_usd": 0.5509277999999999,
+    "turns": 22,
+    "seconds": 102.11727118492126
+  },
+  {
+    "task": "clirunner-terminal-size-emulation",
+    "stage": "audit",
+    "cost_usd": 0.2870514,
+    "turns": 3,
+    "seconds": 11.824679374694824
+  },
+  {
+    "task": "bytesize-parameter-type-for-human-readab",
+    "stage": "audit",
+    "cost_usd": 0.2311598,
+    "turns": 3,
+    "seconds": 32.140804052352905
+  },
+  {
+    "task": "subcommand-aliases",
+    "stage": "spec",
+    "cost_usd": 0.2440082,
+    "turns": 5,
+    "seconds": 49.088866233825684
+  },
+  {
+    "task": "position-aware-shell-completion-for-tupl",
+    "stage": "spec",
+    "cost_usd": 0.24197419999999997,
+    "turns": 7,
+    "seconds": 51.84861969947815
+  },
+  {
+    "task": "position-aware-shell-completion-for-tupl",
+    "stage": "tests",
+    "cost_usd": 0.355962,
+    "turns": 9,
+    "seconds": 70.27255344390869
+  },
+  {
+    "task": "subcommand-aliases",
+    "stage": "tests",
+    "cost_usd": 0.5930696,
+    "turns": 15,
+    "seconds": 133.98620510101318
+  },
+  {
+    "task": "subcommand-aliases",
+    "stage": "implement",
+    "cost_usd": 0.9991258000000001,
+    "turns": 36,
+    "seconds": 187.91787099838257
+  },
+  {
+    "task": "position-aware-shell-completion-for-tupl",
+    "stage": "implement",
+    "cost_usd": 0.9556275999999998,
+    "turns": 46,
+    "seconds": 157.14756774902344
+  },
+  {
+    "task": "control-what-happens-when-a-single-value",
+    "stage": "spec",
+    "cost_usd": 0.19608760000000003,
+    "turns": 9,
+    "seconds": 42.77987289428711
+  },
+  {
+    "task": "position-aware-shell-completion-for-tupl",
+    "stage": "adjudicate1",
+    "cost_usd": 0.19521460000000002,
+    "turns": 9,
+    "seconds": 38.935118198394775
+  },
+  {
+    "task": "subcommand-aliases",
+    "stage": "audit",
+    "cost_usd": 0.32623599999999997,
+    "turns": 4,
+    "seconds": 48.573243618011475
+  },
+  {
+    "task": "control-what-happens-when-a-single-value",
+    "stage": "tests",
+    "cost_usd": 0.3717146,
+    "turns": 8,
+    "seconds": 84.35050082206726
+  },
+  {
+    "task": "control-what-happens-when-a-single-value",
+    "stage": "implement",
+    "cost_usd": 0.7755161999999998,
+    "turns": 37,
+    "seconds": 131.70610642433167
+  },
+  {
+    "task": "position-aware-shell-completion-for-tupl",
+    "stage": "strengthen",
+    "cost_usd": 0.4440556,
+    "turns": 13,
+    "seconds": 86.85034990310669
+  },
+  {
+    "task": "position-aware-shell-completion-for-tupl",
+    "stage": "audit",
+    "cost_usd": 0.1813842,
+    "turns": 3,
+    "seconds": 16.09329128265381
+  },
+  {
+    "task": "control-what-happens-when-a-single-value",
+    "stage": "adjudicate1",
+    "cost_usd": 0.1725164,
+    "turns": 7,
+    "seconds": 37.248772859573364
+  },
+  {
+    "task": "control-what-happens-when-a-single-value",
+    "stage": "audit",
+    "cost_usd": 0.21970299999999998,
+    "turns": 5,
+    "seconds": 13.891956090927124
+  },
+  {
+    "task": "exit-with-code-130-on-ctrl-c-instead-of",
+    "stage": "spec",
+    "cost_usd": 0.12534099999999998,
+    "turns": 4,
+    "seconds": 36.294007778167725
+  },
+  {
+    "task": "exit-with-code-130-on-ctrl-c-instead-of",
+    "stage": "implement",
+    "cost_usd": 0.41684760000000004,
+    "turns": 17,
+    "seconds": 82.73520493507385
+  },
+  {
+    "task": "exit-with-code-130-on-ctrl-c-instead-of",
+    "stage": "tests",
+    "cost_usd": 0.6973336000000001,
+    "turns": 21,
+    "seconds": 124.75833320617676
+  },
+  {
+    "task": "exit-with-code-130-on-ctrl-c-instead-of",
+    "stage": "audit",
+    "cost_usd": 0.25644880000000003,
+    "turns": 3,
+    "seconds": 28.57270359992981
+  }
+]

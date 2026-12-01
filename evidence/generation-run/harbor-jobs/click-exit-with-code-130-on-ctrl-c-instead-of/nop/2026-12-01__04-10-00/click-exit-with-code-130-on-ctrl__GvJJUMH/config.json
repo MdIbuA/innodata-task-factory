@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-2rtexl_r/click-exit-with-code-130-on-ctrl-c-instead-of"
+    },
+    "trial_name": "click-exit-with-code-130-on-ctrl__GvJJUMH",
+    "trials_dir": "/home/user/task-factory/runs/20261201-034640/harbor-jobs/click-exit-with-code-130-on-ctrl-c-instead-of/nop/2026-12-01__04-10-00",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "bb4204ed-4786-43b3-872f-4892e706b1a3"
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-l0szqzrc/click-control-what-happens-when-a-single-value"
+    },
+    "trial_name": "click-control-what-happens-when__zWCb4sM",
+    "trials_dir": "/tmp/claude-0/final-jobs/click-control-what-happens-when-a-single-value/nop/2026-12-01__04-18-51",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6e0feef8-f5e5-4131-8b11-2e58abe91ad2"
+}

@@ -1,0 +1,4 @@
+ M CHANGES.md
+ M docs/options.md
+ M src/click/core.py
+ M src/click/parser.py

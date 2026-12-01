@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-q1n3obt8/click-control-what-happens-when-a-single-value"
+    },
+    "trial_name": "click-control-what-happens-when__T9GdZBN",
+    "trials_dir": "/home/user/task-factory/runs/20261201-034640/harbor-jobs/click-control-what-happens-when-a-single-value/nop/2026-12-01__04-02-10",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "2aaed8fc-781e-42c5-888c-e37ebd81be7d"
+}

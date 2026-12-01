@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-3cfjntdy/click-control-what-happens-when-a-single-value"
+    },
+    "trial_name": "click-control-what-happens-when__cBNaeSu",
+    "trials_dir": "/home/user/task-factory/runs/20261201-034640/harbor-jobs/click-control-what-happens-when-a-single-value/oracle/2026-12-01__04-02-34",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "391dc316-f5b9-4c36-b023-b8904712e6e2"
+}

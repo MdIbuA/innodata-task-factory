@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "/tmp/claude-0/final-jobs/click-exit-with-code-130-on-ctrl-c-instead-of/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-eq6vtfbt/click-exit-with-code-130-on-ctrl-c-instead-of"
+        }
+    ]
+}

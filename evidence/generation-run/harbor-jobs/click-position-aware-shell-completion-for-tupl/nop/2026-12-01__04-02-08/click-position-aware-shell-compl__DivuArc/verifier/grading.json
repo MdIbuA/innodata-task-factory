@@ -1,0 +1,53 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 39,
+    "passed": 0,
+    "failed": [
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_argument_tuple_after_option",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_argument_tuple_positions",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_case_insensitive_choice_element",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_case_sensitive_choice_element",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_delegation_returns_element_items_unchanged",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_direct_call_first_element_path",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_direct_call_uses_first_element",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_element_without_completion_returns_empty[elem3]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_element_without_completion_returns_empty[float]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_element_without_completion_returns_empty[int]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_element_without_completion_returns_empty[str]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_equals_form_completes_first_element",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_equals_form_with_multiple_previous_occurrence",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_file_element_gives_file_type",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_multiple_option_restarts_position_per_occurrence",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_option_first_position_completes_choice",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_option_second_position_completes_path",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_parameter_shell_complete_direct_call_uses_first_element",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_path_element_dir_only_gives_dir_type",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_position_beyond_element_types_returns_empty",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_shell_subclasses_reflect_behaviour[BashComplete]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_shell_subclasses_reflect_behaviour[FishComplete]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_shell_subclasses_reflect_behaviour[ZshComplete]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args0--expect0]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args1-p-expect1]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args10-y-expect10]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args11--expect11]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args12--expect12]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args13-g-expect13]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args2-con-expect2]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args3--expect3]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args4--expect4]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args5--expect5]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args6--expect6]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args7---pair=d-expect7]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_spec_examples[args9--expect9]",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_three_element_tuple_each_position",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_tuple_option_in_subcommand",
+      "tests/test_feature_position_aware_shell_completion_for_tupl.py::test_unknown_subcommand_in_chained_group_does_not_break_completion"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2417,
+    "failed": []
+  },
+  "collect_errors": []
+}

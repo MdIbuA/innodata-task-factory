@@ -1,0 +1,260 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..dd42c6a 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,12 @@
++## Version 8.6.0
++
++Unreleased
++
++- Shell completion for a {class}`Tuple` type completes each value with the
++  element type for its position. For example,
++  `type=(click.Choice(["dev", "prod"]), click.Path())` completes choices for the
++  first value and paths for the second.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/shell-completion.md b/docs/shell-completion.md
+index 2cc3c84..17b52fe 100644
+--- a/docs/shell-completion.md
++++ b/docs/shell-completion.md
+@@ -18,6 +18,10 @@ $ repo clone -<TAB><TAB>
+ --deep  --help  --rev  --shallow  -r
+ ```
+ 
++For a {class}`~click.Tuple` type, each value is completed by the element type for its position. With
++`type=(click.Choice(["dev", "prod"]), click.Path())`, the first value completes the choices and the second value completes
++paths. Each occurrence of a `multiple=True` option starts again at the first element.
++
+ ## Enabling Completion
+ 
+ Completion is only available if a script is installed and invoked through an entry point, not through the `python`
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..6d56f2c 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -4,8 +4,10 @@ import collections.abc as cabc
+ import os
+ import re
+ import typing as t
++from contextvars import ContextVar
+ from gettext import gettext as _
+ 
++from ._utils import UNSET
+ from .core import Argument
+ from .core import Command
+ from .core import Context
+@@ -13,8 +15,19 @@ from .core import Group
+ from .core import Option
+ from .core import Parameter
+ from .core import ParameterSource
++from .exceptions import UsageError
++from .parser import _ParsingState
++from .parser import _unpack_args
+ from .utils import echo
+ 
++_value_position: ContextVar[int | None] = ContextVar(
++    "_click_completion_value_position", default=None
++)
++"""The position of the incomplete value among the values of the
++parameter being completed. Set by :meth:`ShellComplete.get_completions`
++while the parameter provides completions, ``None`` otherwise.
++"""
++
+ 
+ def shell_complete(
+     cli: Command,
+@@ -360,9 +373,23 @@ class ShellComplete:
+         :param args: List of complete args before the incomplete value.
+         :param incomplete: Value being completed. May be empty.
+         """
+-        ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
++        ctx, cmd_args = _resolve_context_and_args(
++            self.cli, self.ctx_args, self.prog_name, args
++        )
+         obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+-        return obj.shell_complete(ctx, incomplete)
++
++        if not isinstance(obj, Parameter):
++            return obj.shell_complete(ctx, incomplete)
++
++        # Make the position of the incomplete value available to the
++        # parameter's type, so a tuple type can complete by element.
++        position = _get_value_position(ctx, args, cmd_args, obj)
++        token = _value_position.set(position)
++
++        try:
++            return obj.shell_complete(ctx, incomplete)
++        finally:
++            _value_position.reset(token)
+ 
+     def format_completion(self, item: CompletionItem[str]) -> str:
+         """Format a completion item into the form recognized by the
+@@ -688,6 +715,53 @@ def _is_incomplete_option(ctx: Context, args: list[str], param: Parameter) -> bo
+     return last_option is not None and last_option in param.opts
+ 
+ 
++def _get_value_position(
++    ctx: Context, args: list[str], cmd_args: list[str], param: Parameter
++) -> int:
++    """Return the number of values already given for the current
++    occurrence of the parameter, not counting the incomplete value.
++
++    :param ctx: Invocation context for the command represented by the
++        parsed complete args.
++    :param args: List of complete args before the incomplete value.
++    :param cmd_args: The complete args parsed by the context's command.
++    :param param: Parameter that will complete the incomplete value.
++    """
++    if isinstance(param, Option):
++        # The values of the current occurrence follow its option name.
++        for index, arg in enumerate(reversed(args)):
++            if index + 1 > param.nargs:
++                break
++
++            if _start_of_option(ctx, arg):
++                return index if arg in param.opts else 0
++
++        return 0
++
++    if isinstance(param, Argument) and param.nargs > 1:
++        # The parser discards an argument that was only partially given,
++        # so distribute the positional values again to count them.
++        parser = ctx.command.make_parser(ctx)
++        state = _ParsingState(cmd_args.copy())
++
++        try:
++            parser._process_args_for_options(state)
++        except UsageError:
++            pass
++
++        nargs_spec = [arg.nargs for arg in parser._args]
++        pargs, _ = _unpack_args(state.largs + state.rargs, nargs_spec)
++
++        for arg, value in zip(parser._args, pargs, strict=False):
++            if arg.obj is param:
++                if isinstance(value, tuple):
++                    return sum(v is not UNSET for v in value)
++
++                break
++
++    return 0
++
++
+ def _resolve_context(
+     cli: Command,
+     ctx_args: cabc.MutableMapping[str, t.Any],
+@@ -698,12 +772,30 @@ def _resolve_context(
+     traversing the complete arguments. This only follows the commands,
+     it doesn't trigger input prompts or callbacks.
+ 
++    :param cli: Command being called.
++    :param prog_name: Name of the executable in the shell.
++    :param args: List of complete args before the incomplete value.
++    """
++    return _resolve_context_and_args(cli, ctx_args, prog_name, args)[0]
++
++
++def _resolve_context_and_args(
++    cli: Command,
++    ctx_args: cabc.MutableMapping[str, t.Any],
++    prog_name: str,
++    args: list[str],
++) -> tuple[Context, list[str]]:
++    """Like :func:`_resolve_context`, but also return the complete args
++    that were parsed by the returned context's command.
++
+     :param cli: Command being called.
+     :param prog_name: Name of the executable in the shell.
+     :param args: List of complete args before the incomplete value.
+     """
+     ctx_args["resilient_parsing"] = True
+-    with cli.make_context(prog_name, args.copy(), **ctx_args) as ctx:
++    cmd_args = args.copy()
++
++    with cli.make_context(prog_name, cmd_args.copy(), **ctx_args) as ctx:
+         args = ctx._protected_args + ctx.args
+ 
+         while args:
+@@ -714,21 +806,27 @@ def _resolve_context(
+                     name, cmd, args = command.resolve_command(ctx, args)
+ 
+                     if cmd is None:
+-                        return ctx
++                        return ctx, cmd_args
++
++                    sub_cmd_args = args.copy()
+ 
+                     with cmd.make_context(
+                         name, args, parent=ctx, resilient_parsing=True
+                     ) as sub_ctx:
+                         ctx = sub_ctx
++                        cmd_args = sub_cmd_args
+                         args = ctx._protected_args + ctx.args
+                 else:
+                     sub_ctx = ctx
++                    sub_cmd_args = cmd_args
+ 
+                     while args:
+                         name, cmd, args = command.resolve_command(ctx, args)
+ 
+                         if cmd is None:
+-                            return ctx
++                            return ctx, cmd_args
++
++                        sub_cmd_args = args.copy()
+ 
+                         with cmd.make_context(
+                             name,
+@@ -742,11 +840,12 @@ def _resolve_context(
+                             args = sub_ctx.args
+ 
+                     ctx = sub_ctx
++                    cmd_args = sub_cmd_args
+                     args = [*sub_ctx._protected_args, *sub_ctx.args]
+             else:
+                 break
+ 
+-    return ctx
++    return ctx, cmd_args
+ 
+ 
+ def _resolve_incomplete(
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..41fd220 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1307,6 +1307,32 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+             ty(x, param, ctx) for ty, x in zip(self.types, value, strict=False)
+         )
+ 
++    def shell_complete(
++        self, ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem]:
++        """Complete the incomplete value with the element type for its
++        position in the tuple. During shell completion, the position is
++        the number of values already given for the current occurrence of
++        the parameter. Otherwise, the first element type is used.
++
++        :param ctx: Invocation context for this command.
++        :param param: The parameter that is requesting completion.
++        :param incomplete: Value being completed. May be empty.
++
++        .. versionadded:: 8.6.0
++        """
++        from click.shell_completion import _value_position
++
++        position = _value_position.get()
++
++        if position is None:
++            position = 0
++
++        if not 0 <= position < len(self.types):
++            return []
++
++        return self.types[position].shell_complete(ctx, param, incomplete)
++
+ 
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,

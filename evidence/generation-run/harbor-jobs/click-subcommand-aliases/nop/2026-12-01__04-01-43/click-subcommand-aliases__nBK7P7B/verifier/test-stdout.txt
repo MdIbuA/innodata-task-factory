@@ -1,0 +1,61 @@
+FAILED tests/test_feature_subcommand_aliases.py::test_add_command_collisions_raise_value_error_without_changing_group[<lambda>-n0]
+FAILED tests/test_feature_subcommand_aliases.py::test_add_command_collisions_raise_value_error_without_changing_group[<lambda>-n1]
+FAILED tests/test_feature_subcommand_aliases.py::test_add_command_collisions_raise_value_error_without_changing_group[<lambda>-show]
+FAILED tests/test_feature_subcommand_aliases.py::test_add_command_collisions_raise_value_error_without_changing_group[<lambda>-list]
+FAILED tests/test_feature_subcommand_aliases.py::test_add_command_collisions_raise_value_error_without_changing_group[<lambda>-ls0]
+FAILED tests/test_feature_subcommand_aliases.py::test_add_command_collisions_raise_value_error_without_changing_group[<lambda>-ls1]
+FAILED tests/test_feature_subcommand_aliases.py::test_add_command_collisions_raise_value_error_without_changing_group[<lambda>-ls2]
+FAILED tests/test_feature_subcommand_aliases.py::test_add_command_collisions_raise_value_error_without_changing_group[<lambda>-ls3]
+FAILED tests/test_feature_subcommand_aliases.py::test_spec_collision_examples
+FAILED tests/test_feature_subcommand_aliases.py::test_reregistering_name_replaces_command_and_drops_old_aliases
+FAILED tests/test_feature_subcommand_aliases.py::test_get_command_and_list_commands
+FAILED tests/test_feature_subcommand_aliases.py::test_spec_example_get_command_with_none_ctx
+FAILED tests/test_feature_subcommand_aliases.py::test_invoking_alias_reports_canonical_name[remove]
+FAILED tests/test_feature_subcommand_aliases.py::test_invoking_alias_reports_canonical_name[rm]
+FAILED tests/test_feature_subcommand_aliases.py::test_invoking_alias_reports_canonical_name[del]
+FAILED tests/test_feature_subcommand_aliases.py::test_resolve_command_returns_canonical_name
+FAILED tests/test_feature_subcommand_aliases.py::test_token_normalize_func_applies_to_aliases[RM]
+FAILED tests/test_feature_subcommand_aliases.py::test_token_normalize_func_applies_to_aliases[Rm]
+FAILED tests/test_feature_subcommand_aliases.py::test_token_normalize_func_applies_to_aliases[DEL]
+FAILED tests/test_feature_subcommand_aliases.py::test_token_normalize_func_applies_to_aliases[REMOVE]
+FAILED tests/test_feature_subcommand_aliases.py::test_without_normalize_func_alias_match_is_exact
+FAILED tests/test_feature_subcommand_aliases.py::test_chain_mode_mixes_aliases_and_names
+FAILED tests/test_feature_subcommand_aliases.py::test_help_shows_aliases_in_label
+FAILED tests/test_feature_subcommand_aliases.py::test_help_alias_order_is_registration_order_and_rows_sorted
+FAILED tests/test_feature_subcommand_aliases.py::test_help_add_command_alias_override_shown
+FAILED tests/test_feature_subcommand_aliases.py::test_help_short_help_width_uses_full_label
+FAILED tests/test_feature_subcommand_aliases.py::test_unknown_command_suggests_alias
+FAILED tests/test_feature_subcommand_aliases.py::test_unknown_command_still_suggests_canonical_name
+FAILED tests/test_feature_subcommand_aliases.py::test_no_such_command_possibilities_include_alias
+FAILED tests/test_feature_subcommand_aliases.py::test_hidden_command_aliases_hidden_but_invokable
+FAILED tests/test_feature_subcommand_aliases.py::test_command_collection_resolves_source_aliases
+FAILED tests/test_feature_subcommand_aliases.py::test_aliases_are_not_inherited_by_nested_groups
+FAILED tests/test_feature_subcommand_aliases.py::test_same_command_different_aliases_in_different_groups
+FAILED tests/test_feature_subcommand_aliases.py::test_to_info_dict_unchanged_by_aliases
+FAILED tests/test_feature_subcommand_aliases.py::test_shell_completion_offers_only_canonical_names
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]
+68 failed, 2413 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.74s
+reward=0.0 f2p=0/44 p2p_failed=0/2413

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "/tmp/claude-0/final-jobs/click-position-aware-shell-completion-for-tupl/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-n5jxb04u/click-position-aware-shell-completion-for-tupl"
+        }
+    ]
+}

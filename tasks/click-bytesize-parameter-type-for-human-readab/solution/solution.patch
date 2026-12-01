@@ -1,0 +1,265 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..de128ce 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the {class}`ByteSize` parameter type, which converts human-readable sizes
++  such as `10K`, `1.5MB` or `2GiB` to an integer number of bytes. It supports SI
++  and IEC units and optional `min`/`max` bounds with clamping.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..de9c5ff 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -252,6 +252,10 @@ classes and functions.
+ .. autoclass:: FloatRange
+ ```
+ 
++```{eval-rst}
++.. autoclass:: ByteSize
++```
++
+ ```{eval-rst}
+ .. autoclass:: DateTime
+ ```
+diff --git a/docs/parameter-types.md b/docs/parameter-types.md
+index 470eb07..ee8740a 100644
+--- a/docs/parameter-types.md
++++ b/docs/parameter-types.md
+@@ -106,6 +106,29 @@ can only be enabled if both bounds are *closed* (the default).
+     invoke(repeat, args=['--count=6', '--digit=12'])
+ ```
+ 
++### Byte Sizes
++
++The {class}`ByteSize` type accepts human-readable sizes such as `512`, `10K`, `1.5MB` or `2GiB` and converts them to
++an `int` number of bytes. Units are case-insensitive. `B` means bytes, `KB`, `MB`, `GB` and `TB` are powers of 1000,
++and `KiB`, `MiB`, `GiB` and `TiB` are powers of 1024. The bare suffixes `K`, `M`, `G` and `T` are powers of 1000, or
++powers of 1024 if `binary=True` is passed. The result is computed exactly and must be a whole number of bytes, so
++`0.5K` is accepted but `0.1KiB` is not. Like {class}`IntRange`, it accepts inclusive `min` and `max` bounds and a
++`clamp` flag.
++
++```{eval-rst}
++.. click:example::
++
++    @click.command()
++    @click.option("--limit", type=click.ByteSize(max=2**30), default=1024)
++    def upload(limit):
++        click.echo(limit)
++
++.. click:run::
++
++    invoke(upload, args=['--limit=1.5MB'])
++    invoke(upload, args=['--limit=10X'])
++```
++
+ ## Built-in Types Listing
+ 
+ The supported parameter {ref}`click-api-types` are
+@@ -123,6 +146,11 @@ The supported parameter {ref}`click-api-types` are
+ - {data}`click.UUID`: A parameter that accepts UUID values. This is not automatically guessed but represented as
+   {class}`uuid.UUID`.
+ 
++```{eval-rst}
++*   .. autoclass:: ByteSize
++       :noindex:
++```
++
+ ```{eval-rst}
+ *   .. autoclass:: Choice
+        :noindex:
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..42f1359 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -816,6 +817,163 @@ class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+         raise RuntimeError("Clamping is not supported for open bounds.")
+ 
+ 
++class ByteSizeInfoDict(ParamTypeInfoDict):
++    binary: bool
++    min: int | None
++    max: int | None
++    clamp: bool
++
++
++class ByteSize(ParamType[int]):
++    """Convert a human-readable size such as ``512``, ``10K``,
++    ``1.5MB`` or ``2GiB`` to an :class:`int` number of bytes.
++
++    The value is a non-negative decimal number, optionally followed by a
++    case-insensitive unit. ``B`` means bytes. ``KB``, ``MB``, ``GB`` and
++    ``TB`` are SI units (powers of 1000), and ``KiB``, ``MiB``, ``GiB``
++    and ``TiB`` are IEC units (powers of 1024). The bare suffixes ``K``,
++    ``M``, ``G`` and ``T`` are SI units, or IEC units if ``binary`` is
++    enabled. The result is computed exactly and must be a whole number
++    of bytes. An :class:`int` is accepted as a byte count.
++
++    If ``min`` or ``max`` are not passed, any size is accepted in that
++    direction. Both bounds are inclusive byte counts. If ``clamp`` is
++    enabled, a size outside the range is clamped to the boundary instead
++    of failing.
++
++    :param binary: Treat the bare suffixes ``K``, ``M``, ``G`` and ``T``
++        as powers of 1024 instead of 1000.
++    :param min: The smallest accepted number of bytes.
++    :param max: The largest accepted number of bytes.
++    :param clamp: Clamp out of range sizes to the boundary instead of
++        failing.
++
++    .. versionadded:: 8.6.0
++    """
++
++    name = "byte size"
++
++    _pattern: t.ClassVar[re.Pattern[str]] = re.compile(
++        r"(?P<int>[0-9]+)(?:\.(?P<frac>[0-9]+))?\s*(?P<unit>[a-z]*)",
++        re.ASCII | re.IGNORECASE,
++    )
++
++    _units: t.ClassVar[dict[str, int]] = {
++        "": 1,
++        "b": 1,
++        "kb": 1000,
++        "mb": 1000**2,
++        "gb": 1000**3,
++        "tb": 1000**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++    }
++
++    def __init__(
++        self,
++        binary: bool = False,
++        min: int | None = None,
++        max: int | None = None,
++        clamp: bool = False,
++    ) -> None:
++        self.binary = binary
++        self.min = min
++        self.max = max
++        self.clamp = clamp
++
++    def to_info_dict(self) -> ByteSizeInfoDict:
++        return {
++            **super().to_info_dict(),
++            "binary": self.binary,
++            "min": self.min,
++            "max": self.max,
++            "clamp": self.clamp,
++        }
++
++    def _multiplier(self, unit: str) -> int | None:
++        unit = unit.lower()
++
++        if unit in self._units:
++            return self._units[unit]
++
++        if len(unit) == 1 and unit in "kmgt":
++            base = 1024 if self.binary else 1000
++            return base ** ("kmgt".index(unit) + 1)
++
++        return None
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        invalid = _("{value!r} is not a valid byte size.").format(value=value)
++
++        if isinstance(value, int) and not isinstance(value, bool):
++            if value < 0:
++                self.fail(invalid, param, ctx)
++
++            rv = value
++        elif isinstance(value, str):
++            match = self._pattern.fullmatch(value.strip())
++            multiplier = None if match is None else self._multiplier(match["unit"])
++
++            if match is None or multiplier is None:
++                self.fail(invalid, param, ctx)
++
++            # Compute exactly with integers: the number is the digits
++            # without the decimal point, scaled down by the fraction length.
++            frac = match["frac"] or ""
++            scale = 10 ** len(frac)
++            rv, remainder = divmod(int(match["int"] + frac) * multiplier, scale)
++
++            if remainder:
++                message = _("{value!r} is not a whole number of bytes.")
++                self.fail(message.format(value=value), param, ctx)
++        else:
++            self.fail(invalid, param, ctx)
++
++        if self.min is not None and rv < self.min:
++            bound = self.min
++        elif self.max is not None and rv > self.max:
++            bound = self.max
++        else:
++            return rv
++
++        if self.clamp:
++            return bound
++
++        self.fail(
++            _("{value} is not in the range {range}.").format(
++                value=rv, range=self._describe_range()
++            ),
++            param,
++            ctx,
++        )
++
++    def _describe_range(self) -> str:
++        """Describe the range for use in error messages."""
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        return "SIZE"
++
++    def __repr__(self) -> str:
++        binary = " binary" if self.binary else ""
++
++        if self.min is None and self.max is None:
++            return f"<ByteSize{binary}>"
++
++        clamp = " clamped" if self.clamp else ""
++        return f"<ByteSize{binary} {self._describe_range()}{clamp}>"
++
++
+ class BoolParamType(ParamType[bool]):
+     name = "boolean"
+ 

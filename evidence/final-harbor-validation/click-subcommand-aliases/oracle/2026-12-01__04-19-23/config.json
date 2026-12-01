@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "/tmp/claude-0/final-jobs/click-subcommand-aliases/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-e8832oif/click-subcommand-aliases"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "/home/user/task-factory/runs/20261201-034640/harbor-jobs/click-position-aware-shell-completion-for-tupl/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-716_ssub/click-position-aware-shell-completion-for-tupl"
+        }
+    ]
+}

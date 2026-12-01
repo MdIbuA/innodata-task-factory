@@ -1,0 +1,181 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..5e2e066 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,16 @@
++## Version 8.6.0
++
++Unreleased
++
++- In standalone mode, a command interrupted with {kbd}`Ctrl+C` now exits with
++  code 130 instead of 1, following the `128 + SIGINT` convention. This applies
++  to a `KeyboardInterrupt` reaching {meth}`Command.main` and to an {exc}`Abort`
++  whose `__cause__` is a `KeyboardInterrupt`. {func}`prompt` and {func}`confirm`
++  now chain the `Abort` they raise from the original `KeyboardInterrupt` or
++  `EOFError` instead of suppressing it. EOF, `raise Abort()`, {meth}`Context.abort`
++  and `confirm(abort=True)` still exit with code 1. Scripts that expect exit code 1
++  after {kbd}`Ctrl+C` need to be updated.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/exceptions.md b/docs/exceptions.md
+index 6e86826..b36dba6 100644
+--- a/docs/exceptions.md
++++ b/docs/exceptions.md
+@@ -31,12 +31,19 @@ section describes.
+ | It returns | Exit with code ``0`` | Return the value of {meth}`Command.invoke` |
+ | It called {meth}`Context.exit` | Exit with the given code | Return the given code |
+ | It raised a {exc}`ClickException` | Call {meth}`ClickException.show`, then exit with {attr}`ClickException.exit_code` | Propagate it |
+-| The user pressed {kbd}`Ctrl+C`, which raises a {exc}`KeyboardInterrupt` | Print a blank line, then ``Aborted!`` to standard error, and exit with code ``1`` | Print a blank line, then raise {exc}`Abort` with the original exception as its ``__cause__`` |
+-| The user pressed {kbd}`Ctrl+D`, or {kbd}`Ctrl+Z` on Windows, which raises an {exc}`EOFError` | The same as {kbd}`Ctrl+C` | The same as {kbd}`Ctrl+C` |
+-| It raised an {exc}`Abort` | Print ``Aborted!`` to standard error, and exit with code ``1`` | Propagate it |
++| The user pressed {kbd}`Ctrl+C`, which raises a {exc}`KeyboardInterrupt` | Print a blank line, then ``Aborted!`` to standard error, and exit with code ``130`` | Print a blank line, then raise {exc}`Abort` with the original exception as its ``__cause__`` |
++| The user pressed {kbd}`Ctrl+D`, or {kbd}`Ctrl+Z` on Windows, which raises an {exc}`EOFError` | The same as {kbd}`Ctrl+C`, but exit with code ``1`` | The same as {kbd}`Ctrl+C` |
++| It raised an {exc}`Abort` whose ``__cause__`` is a {exc}`KeyboardInterrupt`, such as {kbd}`Ctrl+C` at {func}`prompt` or {func}`confirm` | Print ``Aborted!`` to standard error, and exit with code ``130`` | Propagate it |
++| It raised any other {exc}`Abort` | Print ``Aborted!`` to standard error, and exit with code ``1`` | Propagate it |
+ | The output pipe closed early, which raises an {exc}`OSError` with ``EPIPE`` | Silence the flush errors, and exit with code ``1`` | The same |
+ | It raised any other exception | Propagate it | Propagate it |
+ 
++Exit code ``130`` follows the Unix convention of ``128`` plus the signal
++number for a process ended by {kbd}`Ctrl+C` (``SIGINT``), so shells and
++scripts can tell an interrupt apart from a failure. Only an explicit
++``raise Abort() from exc`` counts: an {exc}`Abort` raised inside an
++``except KeyboardInterrupt:`` block without ``from`` exits with code ``1``.
++
+ Click writes the message and exits once that handling is done. An
+ interrupt arriving during this last step cannot change the exit code the
+ table gave. It can only cost the message.
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..08788ed 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1581,12 +1581,21 @@ class Command:
+                     return e.exit_code
+ 
+                 exit_code = e.exit_code
+-            except Abort:
++            except Abort as e:
+                 if not standalone_mode:
+                     raise
+ 
+                 report = _echo_aborted
++                # Follow the ``128 + SIGINT`` convention when the abort was
++                # caused by an interrupt, such as ``^C`` at a prompt.
++                if isinstance(e.__cause__, KeyboardInterrupt):
++                    exit_code = 130
+             except (EOFError, KeyboardInterrupt) as e:
++                # Choose the exit code first, so an interrupt arriving while
++                # the blank line is written cannot change it.
++                if isinstance(e, KeyboardInterrupt):
++                    exit_code = 130
++
+                 # The blank line closes the terminal's ``^C`` echo.
+                 echo(file=sys.stderr)
+ 
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..989bde0 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -360,7 +360,18 @@ class FileError(ClickException):
+ 
+ 
+ class Abort(RuntimeError):
+-    """An internal signalling exception that signals Click to abort."""
++    """An internal signalling exception that signals Click to abort.
++
++    In standalone mode, :meth:`Command.main` prints ``Aborted!`` and
++    exits with code 130 if the exception's ``__cause__`` is a
++    :exc:`KeyboardInterrupt`, as with ``raise Abort() from exc``. Any
++    other ``Abort`` exits with code 1. Only the explicit cause counts,
++    not the implicit ``__context__``.
++
++    .. versionchanged:: 8.6.0
++        An ``Abort`` caused by a :exc:`KeyboardInterrupt` exits with
++        code 130 instead of 1.
++    """
+ 
+ 
+ class Exit(RuntimeError):
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..24b4876 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -181,7 +181,10 @@ def prompt(
+     be used to prompt a user for input later.
+ 
+     If the user aborts the input by sending an interrupt signal, this
+-    function will catch it and raise a :exc:`Abort` exception.
++    function will catch it and raise a :exc:`Abort` exception, chained
++    from the :exc:`KeyboardInterrupt`. In standalone mode, the command
++    then exits with code 130. End of input (:exc:`EOFError`) also raises
++    :exc:`Abort`, which exits with code 1.
+ 
+     :param text: the text to show for the prompt.
+     :param default: the default value to use if no input happens.  If this
+@@ -206,6 +209,11 @@ def prompt(
+                          show_choices is true and text is "Group by" then the
+                          prompt will be "Group by (day, week): ".
+ 
++    .. versionchanged:: 8.6.0
++        On interrupt, the raised :exc:`Abort` has the
++        :exc:`KeyboardInterrupt` as its ``__cause__``, and standalone
++        mode exits with code 130.
++
+     .. versionchanged:: 8.5.0
+         Generically typed: the return type is narrowed by ``type``,
+         ``value_proc``, or ``default`` instead of being ``Any``. Runtime
+@@ -236,13 +244,13 @@ def prompt(
+         f = hidden_prompt_func if hide_input else visible_prompt_func
+         try:
+             return _readline_prompt(f, text, err)
+-        except (KeyboardInterrupt, EOFError):
++        except (KeyboardInterrupt, EOFError) as e:
+             # getpass doesn't print a newline if the user aborts input with ^C.
+             # Allegedly this behavior is inherited from getpass(3).
+             # A doc bug has been filed at https://bugs.python.org/issue24711
+             if hide_input:
+                 echo(None, err=err)
+-            raise Abort() from None
++            raise Abort() from e
+ 
+     if value_proc is None:
+         value_proc = convert_type(type, default)
+@@ -296,8 +304,12 @@ def confirm(
+ ) -> bool:
+     """Prompts for confirmation (yes/no question).
+ 
+-    If the user aborts the input by sending a interrupt signal this
+-    function will catch it and raise a :exc:`Abort` exception.
++    If the user aborts the input by sending an interrupt signal, this
++    function will catch it and raise a :exc:`Abort` exception, chained
++    from the :exc:`KeyboardInterrupt`. In standalone mode, the command
++    then exits with code 130. End of input (:exc:`EOFError`) and a
++    negative answer with ``abort=True`` also raise :exc:`Abort`, which
++    exits with code 1.
+ 
+     :param text: the question to ask.
+     :param default: The default value to use when no input is given. If
+@@ -309,6 +321,11 @@ def confirm(
+     :param err: if set to true the file defaults to ``stderr`` instead of
+                 ``stdout``, the same as with echo.
+ 
++    .. versionchanged:: 8.6.0
++        On interrupt, the raised :exc:`Abort` has the
++        :exc:`KeyboardInterrupt` as its ``__cause__``, and standalone
++        mode exits with code 130.
++
+     .. versionchanged:: 8.3.1
+         A space is no longer appended to the prompt.
+ 
+@@ -328,8 +345,8 @@ def confirm(
+     while True:
+         try:
+             value = _readline_prompt(visible_prompt_func, prompt, err).lower().strip()
+-        except (KeyboardInterrupt, EOFError):
+-            raise Abort() from None
++        except (KeyboardInterrupt, EOFError) as e:
++            raise Abort() from e
+         if value in ("y", "yes"):
+             rv = True
+         elif value in ("n", "no"):

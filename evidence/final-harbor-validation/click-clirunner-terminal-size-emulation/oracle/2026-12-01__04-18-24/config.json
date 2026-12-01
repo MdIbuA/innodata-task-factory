@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-01__04-18-24",
+    "jobs_dir": "/tmp/claude-0/final-jobs/click-clirunner-terminal-size-emulation/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-pmp7iuxd/click-clirunner-terminal-size-emulation"
+        }
+    ]
+}

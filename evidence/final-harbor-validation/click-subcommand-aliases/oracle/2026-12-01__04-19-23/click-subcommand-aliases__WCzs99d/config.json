@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-e8832oif/click-subcommand-aliases"
+    },
+    "trial_name": "click-subcommand-aliases__WCzs99d",
+    "trials_dir": "/tmp/claude-0/final-jobs/click-subcommand-aliases/oracle/2026-12-01__04-19-23",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b348fc0b-c78c-4e2e-a51f-c54e6a9d48df"
+}

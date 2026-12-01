@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "/tmp/claude-0/final-jobs/click-exit-with-code-130-on-ctrl-c-instead-of/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-hmrma8p6/click-exit-with-code-130-on-ctrl-c-instead-of"
+        }
+    ]
+}

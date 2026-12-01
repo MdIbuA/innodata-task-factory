@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-01__04-18-24",
+    "jobs_dir": "/tmp/claude-0/final-jobs/click-clirunner-terminal-size-emulation/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-cuj7ijqn/click-clirunner-terminal-size-emulation"
+        }
+    ]
+}

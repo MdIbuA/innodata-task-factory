@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "/home/user/task-factory/runs/20261201-034640/harbor-jobs/click-clirunner-terminal-size-emulation/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tf-harbor-aq5l9yc4/click-clirunner-terminal-size-emulation"
+        }
+    ]
+}

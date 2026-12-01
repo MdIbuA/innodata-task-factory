@@ -1,0 +1,43 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 29,
+    "passed": 0,
+    "failed": [
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]",
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]",
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-None]",
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-1]",
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-None]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_abort_class_unchanged_and_documented",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_abort_exit_code_depends_on_explicit_cause[from-interrupt-subclass]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_abort_exit_code_depends_on_explicit_cause[from-interrupt]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_cli_runner_reports_system_exit_130",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_anywhere_exits_130[context-teardown]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_anywhere_exits_130[param-callback]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_anywhere_exits_130[subcommand]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_anywhere_exits_130[type-conversion]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_calls_sys_exit_130",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_keyboard_interrupt_in_callback_exits_130",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_late_interrupt_at_prompt_keeps_130",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_late_interrupt_keeps_chosen_exit_code[abort-from-interrupt-EOFError]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_late_interrupt_keeps_chosen_exit_code[abort-from-interrupt-KeyboardInterrupt]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_late_interrupt_keeps_chosen_exit_code[interrupt-EOFError]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_late_interrupt_keeps_chosen_exit_code[interrupt-KeyboardInterrupt]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_non_standalone_prompt_interrupt_propagates_abort_with_cause",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_option_prompt_interrupt_exits_130",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_in_standalone_exits_130[confirm]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_in_standalone_exits_130[prompt-hidden]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_in_standalone_exits_130[prompt]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_raises_abort_caused_by_interrupt[confirm-abort]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_raises_abort_caused_by_interrupt[confirm]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_raises_abort_caused_by_interrupt[prompt-hidden]",
+      "tests/test_feature_exit_with_code_130_on_ctrl_c_instead_of.py::test_prompt_interrupt_raises_abort_caused_by_interrupt[prompt]"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2431,
+    "failed": []
+  },
+  "collect_errors": []
+}

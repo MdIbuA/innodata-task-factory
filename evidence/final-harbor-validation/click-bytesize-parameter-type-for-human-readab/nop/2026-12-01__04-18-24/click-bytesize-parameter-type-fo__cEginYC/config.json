@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/tmp/tf-harbor-w7dv7ndj/click-bytesize-parameter-type-for-human-readab"
+    },
+    "trial_name": "click-bytesize-parameter-type-fo__cEginYC",
+    "trials_dir": "/tmp/claude-0/final-jobs/click-bytesize-parameter-type-for-human-readab/nop/2026-12-01__04-18-24",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "72057623-c567-4bf5-b62d-9c5f74515c9f"
+}
